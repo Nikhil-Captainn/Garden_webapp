@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Think Green | Premium Plants</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="nikh.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+<div id="toast" class="toast">Plant added to cart! 🌿</div>
+
+<div class="gate-wrapper">
+    <div class="gate-leaf left-gate"></div>
+    <div class="gate-leaf right-gate"></div>
+    <div class="gate-content">
+        <h1>The Secret Garden</h1>
+        <p>Step into serenity</p>
+        <button id="enter-btn">Enter the Gates</button>
+    </div>
+</div>
+
+<main class="garden-main">
+    <nav>
+        <div class="logo">Nikhil_Studio</div>
+        <ul class="nav-links">
+            <li onclick="scrollToSection('hero')">Home</li>
+            <li onclick="scrollToSection('best-seller')">Shop</li>
+            <li onclick="scrollToSection('management')">Management</li>
+            <li onclick="scrollToSection('order-journey')">How it Works</li>
+            <li><button class="cart-icon">Cart (0)</button></li>
+        </ul>
+    </nav>
+
+    <section id="hero" class="hero-ui">
+        <div class="hero-left">
+            <p class="hero-tag">Premium Plant Store</p>
+            <h1>Think Green and<br>Plant <span>Something</span></h1>
+            <p class="hero-desc">
+                Find your dream plant for your home decoration with us,
+                and we will make it happen. Freshness delivered to your doorstep.
+            </p>
+            <button class="hero-btn" onclick="scrollToSection('best-seller')">Shop Now</button>
+        </div>
+        <div class="hero-right">
+            <div class="image-blob">
+                <img src="https://img.freepik.com/free-psd/lush-green-plant-white-pot-perfect-home-decor_632498-24124.jpg?w=740" alt="Main Plant">
+            </div>
+        </div>
+    </section>
+
+    <section id="management" class="mgmt-section">
+        <div class="section-header">
+            <p class="hero-tag">Inventory Control</p>
+            <h2 class="mgmt-title">Plant Management System</h2>
+        </div>
+
+        <div class="mgmt-container">
+            <div class="mgmt-controls">
+                <input type="text" id="plantSearch" placeholder="Search by name..." onkeyup="filterPlants()">
+                <select id="priceFilter" onchange="filterPlants()">
+                    <option value="all">All Prices</option>
+                    <option value="low">Under $20</option>
+                    <option value="mid">$20 - $40</option>
+                    <option value="high">Over $40</option>
+                </select>
+                <button class="add-toggle-btn" onclick="toggleAddForm()">+ Add New Plant</button>
+            </div>
+
+            <div id="addPlantForm" class="add-form">
+                <h3>Create New Entry</h3>
+                <div class="form-group">
+                    <input type="text" id="newName" placeholder="Plant Name">
+                    <input type="number" id="newPrice" placeholder="Price ($)">
+                    <button onclick="addNewPlant()" class="hero-btn">Save Plant</button>
+                </div>
+            </div>
+
+            <div id="inventoryGrid" class="inventory-grid">
+                </div>
+        </div>
+    </section>
+
+    <section id="best-seller" class="best-seller">
+        <div class="section-header">
+            <h2>Best Seller Products</h2>
+            <p>Our most loved green companions</p>
+        </div>
+        <div class="card-container">
+            <div class="plant-card">
+                <div class="img-container">
+                    <img src="https://img.freepik.com/free-psd/collection-potted-indoor-plants_632498-24284.jpg?w=740">
+                </div>
+                <h4>Bird’s Nest Fern</h4>
+                <p class="price">$25.00</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+            <div class="plant-card">
+                <div class="img-container">
+                    <img src="https://images.rawpixel.com/image_png_social_portrait/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTEwL3Jhd3BpeGVsX29mZmljZV8zMl9waG90b19vZl9hX3BsYW50X2luX2hvbWVfaXNvbGF0ZWRfb25fd2hpdGVfYl83YmViOTc1OC0wYjJlLTQzYmUtYWYxZi03YjljODA3ZjI3MzRfMS5wbmc.png">
+                </div>
+                <h4>Bunny Ears Cactus</h4>
+                <p class="price">$18.00</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+            <div class="plant-card">
+                <div class="img-container">
+                    <img src="https://png.pngtree.com/png-vector/20241021/ourlarge/pngtree-green-potted-plant-black-container-indoor-home-decoration-foliage-png-image_14134792.png">
+                </div>
+                <h4>Peace Lily</h4>
+                <p class="price">$32.00</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="order-journey" class="order-section">
+        <div class="section-title">
+            <p class="hero-tag">The Process</p>
+            <h2>Experience the Journey</h2>
+        </div>
+        <div class="order-container">
+            <div class="order-visuals">
+                <div class="main-image-wrapper">
+                    <img src="https://images.pexels.com/photos/4505171/pexels-photo-4505171.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ordering Process" id="process-img">
+                </div>
+                <div class="experience-badge">
+                    <span>Fast & Safe</span>
+                    <p>Delivery Guaranteed</p>
+                </div>
+            </div>
+            <div class="order-steps-list">
+                <div class="enhanced-step active" data-img="https://images.pexels.com/photos/4505171/pexels-photo-4505171.jpeg?auto=compress&cs=tinysrgb&w=800">
+                    <div class="step-num">01</div>
+                    <div class="step-text">
+                        <h4>Curate Your Space</h4>
+                        <p>Browse our collection of hand-picked premium plants that match your home's aesthetic.</p>
+                    </div>
+                </div>
+                <div class="enhanced-step" data-img="https://images.pexels.com/photos/5632397/pexels-photo-5632397.jpeg?auto=compress&cs=tinysrgb&w=800">
+                    <div class="step-num">02</div>
+                    <div class="step-text">
+                        <h4>Seamless Checkout</h4>
+                        <p>Secure payment with just two clicks. We handle your data with the highest privacy standards.</p>
+                    </div>
+                </div>
+                <div class="enhanced-step" data-img="https://images.pexels.com/photos/4503734/pexels-photo-4503734.jpeg?auto=compress&cs=tinysrgb&w=800">
+                    <div class="step-num">03</div>
+                    <div class="step-text">
+                        <h4>Unbox Freshness</h4>
+                        <p>Your plant arrives in eco-friendly packaging, fresh and ready to breathe life into your room.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="nikh.js"></script>
+</body>
+</html>
